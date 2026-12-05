@@ -1,43 +1,127 @@
-# Omni — Interactive Equation Visualizer
+<p align="center">
+  <img src="assets/banner.svg" alt="Omni banner" width="100%" />
+</p>
 
-**Omni** is a sophisticated, browser-based math visualizer for exploring equations in 2D, 3D, polar, parametric, and contour modes. Built as a static MVP (no build step) and ready for GitHub Pages.
+<p align="center">
+  <b>Omni</b> — See the math. Understand the idea.
+</p>
 
-## Live MVP
-- **Landing page:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/ (original repo)
-- **Visualizer app:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/app.html
-- **New repo (product face):** https://github.com/abhanukaushik-ctrlq/omni-visualizer
+<p align="center">
+  <a href="https://github.com/abhanukaushik-ctrlq/omni-visualizer"><img alt="Repo" src="https://img.shields.io/badge/GitHub-omni--visualizer-111111?logo=github"></a>
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-76B900">
+  <img alt="Stack" src="https://img.shields.io/badge/Stack-HTML%20%7C%20JS%20%7C%20Plotly%20%7C%20Math.js-1f1f1f">
+  <img alt="Status" src="https://img.shields.io/badge/Status-MVP-d8c9a7">
+</p>
+
+---
+
+## Overview
+
+**Omni** is an interactive math visualizer that turns equations into living 2D and 3D visuals. Built for students, builders, and researchers, it helps you explore surfaces, curves, polar forms, and parametric motion in real time—with live parameters, cinematic 3D orbit, shareable links, and export-ready outputs.
+
+> Math powers everything. Omni makes it visible.
+
+## Live Demo
+- **Landing page:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/
+- **Visualizer:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/app.html
+- **Product repo:** https://github.com/abhanukaushik-ctrlq/omni-visualizer
 
 ## Features
-- **Multiple visualization modes:** 2D (`y=f(x)`), 3D surface (`z=f(x,y)`), contour, polar (`r=f(theta)`), parametric (`x=f(t); y=g(t)`).
-- **3D animation:** cinematic camera orbit for 3D/contour views + parameter animation.
-- **Tabbed workspace:** Create, rename, and manage multiple equation tabs.
-- **Live parameter sliders:** Auto-detects free parameters (e.g., `a`, `b`, `k`) and updates plots in real time.
-- **Plot controls:** Adjustable range and resolution for speed vs. quality.
-- **2D overlay:** Compare a second function on the same 2D plot.
-- **Analysis tools:** Local range/root/sign-change sampling and point evaluation.
-- **Shareable links:** Copy a URL that encodes the current equation/mode/params.
-- **Export options:** Export high-resolution PNG and 1-page print/PDF view.
-- **Workspace persistence:** Autosaves tabs and settings to localStorage; import/export workspace JSON.
-- **Optional AI insight:** Connect your own OpenAI-compatible endpoint/key in settings for explanations.
-- **Responsive UI:** Works on desktop and mobile.
 
-## Quick start
-1. Open `index.html` (landing) or `app.html` (visualizer) in a browser.
-2. Enter an equation in the omnibox.
-3. Pick a mode and adjust parameters/range.
+- **Multi-mode visualization**
+  - 2D: `y = f(x)`
+  - 3D Surface: `z = f(x,y)`
+  - Contour maps
+  - Polar: `r = f(theta)`
+  - Parametric: `x = f(t); y = g(t)`
+- **3D animations**
+  - Cinematic camera orbit (3D/contour)
+  - Live parameter animation
+- **Interactive workspace**
+  - Tabbed equations
+  - Auto-detected parameter sliders
+  - Range + resolution controls
+  - 2D overlay comparison
+- **Analysis & utility**
+  - Point evaluation
+  - Sampled range/root insights
+  - Shareable URL state
+  - PNG export + 1-page print view
+  - JSON workspace import/export
+  - Local autosave
+- **Optional AI insight**
+  - Connect your own OpenAI-compatible endpoint/key
 
-## Example inputs
-- 2D: `y = a * sin(b * x)`
-- 3D: `z = a * sin(sqrt(x^2 + y^2) * b)`
-- Contour: `z = sin(a*x) * cos(b*y)`
-- Polar: `r = a * sin(b * theta)` (set range to `0` to `6.28318`)
-- Parametric: `x = a * sin(3*t); y = b * sin(2*t)` (set range to `0` to `12.566`)
+## Quick Start
 
-## Tech
-- [Plotly.js](https://plotly.com/javascript/) for plotting
-- [Math.js](https://mathjs.org/) for parsing/evaluation
-- [KaTeX](https://katex.org/) for math rendering
+```bash
+# clone
+git clone https://github.com/abhanukaushik-ctrlq/omni-visualizer.git
+cd omni-visualizer
 
-## Notes
-- AI analysis is optional and uses the API endpoint/key you provide (stored locally in your browser).
-- This is a static MVP; no server or build step required.
+# run locally (static)
+python3 -m http.server 8080
+```
+
+Open:
+- `http://localhost:8080/index.html` (landing)
+- `http://localhost:8080/app.html` (visualizer)
+
+## Example Equations
+
+| Mode | Example |
+|---|---|
+| 2D | `y = a * sin(b * x)` |
+| 3D | `z = a * sin(sqrt(x^2 + y^2) * b)` |
+| Contour | `z = sin(a*x) * cos(b*y)` |
+| Polar | `r = a * sin(b * theta)` |
+| Parametric | `x = a * sin(3*t); y = b * sin(2*t)` |
+
+## Project Structure
+
+```text
+.
+├── index.html                 # Omni landing page
+├── app.html                   # Interactive visualizer
+├── assets/
+│   └── banner.svg             # Animated project banner
+├── docs/
+│   └── OVERVIEW.md            # Product/technical overview
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── workflows/pages.yml
+│   └── pull_request_template.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── LICENSE
+└── package.json
+```
+
+## Tech Stack
+
+- **Plotly.js** — plotting & 3D rendering
+- **Math.js** — expression parsing and evaluation
+- **KaTeX** — math rendering
+- **Vanilla HTML/CSS/JS** — no build step, GitHub Pages ready
+
+## Roadmap
+
+- [ ] Preset galleries (calculus / physics / ML)
+- [ ] Scene recording / GIF export
+- [ ] More camera + animation controls
+- [ ] Collaborative share sessions
+- [ ] Plugin system for custom visual modules
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

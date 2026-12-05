@@ -1,0 +1,25 @@
+{
+  "name": "omni-visualizer",
+  "version": "0.2.0",
+  "description": "Omni — interactive math visualizer for 2D, 3D, polar, and parametric equations.",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhanukaushik-ctrlq/omni-visualizer.git"
+  },
+  "keywords": [
+    "math",
+    "visualization",
+    "3d",
+    "plotly",
+    "equations",
+    "education",
+    "omni"
+  ],
+  "author": "Omni",
+  "license": "MIT"
+}
