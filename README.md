@@ -1,16 +1,17 @@
 # Omni — Interactive Equation Visualizer
 
-A sophisticated, browser-based math visualizer by **Omni** for exploring equations in 2D, 3D, polar, parametric, and contour modes. Built as a static MVP (no build step) and ready for GitHub Pages.
+**Omni** is a sophisticated, browser-based math visualizer for exploring equations in 2D, 3D, polar, parametric, and contour modes. Built as a static MVP (no build step) and ready for GitHub Pages.
 
 ## Live MVP
-- **Landing page:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/
+- **Landing page:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/ (original repo)
 - **Visualizer app:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/app.html
+- **New repo (product face):** https://github.com/abhanukaushik-ctrlq/omni-visualizer
 
 ## Features
 - **Multiple visualization modes:** 2D (`y=f(x)`), 3D surface (`z=f(x,y)`), contour, polar (`r=f(theta)`), parametric (`x=f(t); y=g(t)`).
+- **3D animation:** cinematic camera orbit for 3D/contour views + parameter animation.
 - **Tabbed workspace:** Create, rename, and manage multiple equation tabs.
 - **Live parameter sliders:** Auto-detects free parameters (e.g., `a`, `b`, `k`) and updates plots in real time.
-- **Animation:** Animate any parameter to see how the equation behaves.
 - **Plot controls:** Adjustable range and resolution for speed vs. quality.
 - **2D overlay:** Compare a second function on the same 2D plot.
 - **Analysis tools:** Local range/root/sign-change sampling and point evaluation.
@@ -21,7 +22,7 @@ A sophisticated, browser-based math visualizer by **Omni** for exploring equatio
 - **Responsive UI:** Works on desktop and mobile.
 
 ## Quick start
-1. Open `index.html` in a browser (or visit the GitHub Pages link).
+1. Open `index.html` (landing) or `app.html` (visualizer) in a browser.
 2. Enter an equation in the omnibox.
 3. Pick a mode and adjust parameters/range.
 

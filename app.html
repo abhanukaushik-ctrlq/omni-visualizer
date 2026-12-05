@@ -245,6 +245,7 @@
 
     <section class="stage">
       <div class="stage-hud">
+        <button class="hud-btn" id="btnOrbit">🌀 Orbit 3D</button>
         <button class="hud-btn" id="btnExportImage">📷 Export PNG</button>
         <button class="hud-btn" id="btnResetCamera">🎯 Reset View</button>
       </div>
@@ -295,6 +296,8 @@
     let activeTabId = tabs[0].id;
     let animTimer = null;
     let animDir = 1;
+    let orbitTimer = null;
+    let orbitAngle = 0;
 
     function uid() { return 'tab_' + Math.random().toString(36).slice(2, 10); }
     function getCurrentTab() { return tabs.find(t => t.id === activeTabId) || tabs[0]; }
@@ -383,6 +386,7 @@
 
     function switchTab(id) {
       stopAnimation();
+      stopOrbit();
       activeTabId = id;
       const tab = getCurrentTab();
       document.getElementById('omniboxInput').value = tab.equation;
@@ -814,6 +818,34 @@
       const btn = document.getElementById('btnAnimate');
       if (btn) btn.textContent = 'Animate param';
     }
+
+    function stopOrbit() {
+      if (orbitTimer) { clearInterval(orbitTimer); orbitTimer = null; }
+      const btn = document.getElementById('btnOrbit');
+      if (btn) btn.textContent = '🌀 Orbit 3D';
+    }
+    function toggleOrbit() {
+      const tab = getCurrentTab();
+      if (!(tab.mode === '3d' || tab.mode === 'contour')) {
+        // quick hint: orbit works in 3D
+        const btn = document.getElementById('btnOrbit');
+        const old = btn.textContent; btn.textContent = '3D only'; setTimeout(()=>btn.textContent=old, 900);
+        return;
+      }
+      if (orbitTimer) { stopOrbit(); return; }
+      const btn = document.getElementById('btnOrbit');
+      btn.textContent = '⏸ Stop orbit';
+      orbitTimer = setInterval(() => {
+        orbitAngle += 0.015;
+        const r = 2.2;
+        const eye = { x: r * Math.cos(orbitAngle), y: r * Math.sin(orbitAngle), z: 1.05 };
+        try {
+          Plotly.relayout(document.getElementById('plotContainer'), {
+            'scene.camera.eye': eye
+          });
+        } catch (e) { /* ignore */ }
+      }, 33);
+    }
     function toggleAnimation() {
       if (animTimer) { stopAnimation(); return; }
       const tab = getCurrentTab();
@@ -976,7 +1008,8 @@
       document.getElementById('btnEval').onclick = evaluateAtPoint;
       document.getElementById('btnPrint').onclick = triggerOnePagePrint;
       document.getElementById('btnExportImage').onclick = exportEntirePlotPNG;
-      document.getElementById('btnResetCamera').onclick = () => computeAndPlot(true);
+      document.getElementById('btnResetCamera').onclick = () => { stopOrbit(); computeAndPlot(true); };
+      document.getElementById('btnOrbit').onclick = toggleOrbit;
       document.getElementById('btnShare').onclick = copyShareLink;
       document.getElementById('btnExportJson').onclick = exportWorkspace;
       document.getElementById('btnImportJson').onclick = () => document.getElementById('importFile').click();
@@ -994,6 +1027,7 @@
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.onclick = () => {
           stopAnimation();
+          stopOrbit();
           const tab = getCurrentTab();
           tab.mode = btn.getAttribute('data-mode');
           // sensible defaults per mode
