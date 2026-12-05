@@ -105,7 +105,7 @@
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent-cyan); cursor: pointer; }
     .ai-box, .info-box { font-size: 0.8rem; line-height: 1.55; color: #d1d5db; max-height: 170px; overflow-y: auto; padding: 10px; background: var(--bg-panel-2); border-radius: 8px; white-space: pre-wrap; }
     .stage { flex: 1; display: flex; position: relative; background: #05060a; overflow: hidden; min-width: 0; min-height: 0; height: 100%; }
-    #plotContainer { width: 100%; height: 100%; min-height: 0; touch-action: none; }
+    #plotContainer { width: 100%; height: 100%; min-height: 0; }
     .stage-hud { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 10; flex-wrap: wrap; justify-content: flex-end; }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 90px; }
@@ -574,10 +574,9 @@
         margin: { l: 55, r: 20, t: 30, b: 45 },
         xaxis: { gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor:'rgba(255,255,255,0.15)', color: '#9ca3af', title: 'x' },
         yaxis: { gridcolor: 'rgba(255,255,255,0.07)', zerolinecolor:'rgba(255,255,255,0.15)', color: '#9ca3af', title: 'y' },
-        legend: { font: { color: '#d1d5db' }, bgcolor: 'rgba(0,0,0,0)' },
-        uirevision: 'keep'
+        legend: { font: { color: '#d1d5db' }, bgcolor: 'rgba(0,0,0,0)' }
       };
-      const config = { responsive: true, displayModeBar: false, scrollZoom: true, doubleClick: 'reset+autosize' };
+      const config = { responsive: true, displayModeBar: false, scrollZoom: true };
       const plotHeight = Math.max(300, container.clientHeight || 500);
 
       try {
@@ -669,25 +668,20 @@
             contours: { z: { show: true, usecolormap: true, highlightcolor: '#fff', project: { z: false } } },
             colorbar: { tickfont: { color: '#9ca3af' }, outlinecolor: 'rgba(255,255,255,0.1)' }
           };
-          const camera = { eye: { x: 1.55, y: 1.55, z: 1.05 } };
           const layout = {
             autosize: true,
             height: plotHeight,
             paper_bgcolor: 'rgba(0,0,0,0)',
             plot_bgcolor: 'rgba(0,0,0,0)',
-            margin: { l: 0, r: 0, t: 0, b: 0 },
-            uirevision: 'keep',
+            margin: { l: 0, r: 0, t: 10, b: 0 },
             scene: {
-              xaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'x', zerolinecolor:'rgba(255,255,255,0.12)' },
-              yaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'y', zerolinecolor:'rgba(255,255,255,0.12)' },
-              zaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'z', zerolinecolor:'rgba(255,255,255,0.12)' },
-              camera: (resetCamera || !container._hasPlotted3d) ? camera : undefined,
-              aspectmode: 'cube',
-              bgcolor: 'rgba(0,0,0,0)',
-              dragmode: 'orbit'
+              xaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'x' },
+              yaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'y' },
+              zaxis: { color: '#9ca3af', gridcolor: 'rgba(255,255,255,0.08)', title: 'z' },
+              camera: resetCamera ? { eye: { x: 1.6, y: 1.6, z: 1.2 } } : undefined,
+              bgcolor: 'rgba(0,0,0,0)'
             }
           };
-          container._hasPlotted3d = true;
           Plotly.react(container, [trace], layout, config);
           setStatus('Valid', 'ok');
         }
@@ -1005,11 +999,9 @@
           if (tab.mode === 'polar' && (tab.range.min === -10 || tab.range.min === -6)) { tab.range = {min:0,max:6.28318,resolution:720}; document.getElementById('rangeMin').value=0; document.getElementById('rangeMax').value=6.28318; document.getElementById('resolution').value=720; }
           if (tab.mode === 'parametric' && (tab.range.min === -6 || tab.range.min === -10)) { tab.range = {min:0,max:12.566,resolution:900}; document.getElementById('rangeMin').value=0; document.getElementById('rangeMax').value=12.566; document.getElementById('resolution').value=900; }
           if ((tab.mode === '2d' || tab.mode === 'contour' || tab.mode === '3d') && (tab.range.max > 100)) { /* keep */ }
-          const container = document.getElementById('plotContainer');
-          if (tab.mode === '3d' || tab.mode === 'contour') container._hasPlotted3d = false;
           setModeUI(tab.mode);
           syncUI();
-          setTimeout(() => { try { Plotly.Plots.resize(container); } catch(e){} }, 50);
+          setTimeout(() => { try { Plotly.Plots.resize(document.getElementById('plotContainer')); } catch(e){} }, 50);
         };
       });
       window.addEventListener('resize', () => { try { Plotly.Plots.resize(document.getElementById('plotContainer')); } catch(e){} });
