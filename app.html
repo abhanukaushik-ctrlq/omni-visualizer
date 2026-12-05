@@ -567,6 +567,7 @@
       tab.equation = raw;
       const container = document.getElementById('plotContainer');
       const { min, max, resolution } = getRange();
+      const plotHeight = Math.max(320, container.clientHeight || container.parentElement?.clientHeight || (window.innerHeight - 160) || 560);
       const baseLayout = {
         autosize: true,
         height: plotHeight,
@@ -578,7 +579,6 @@
         legend: { font: { color: '#d1d5db' }, bgcolor: 'rgba(0,0,0,0)' }
       };
       const config = { responsive: true, displayModeBar: false, scrollZoom: true };
-      const plotHeight = Math.max(300, container.clientHeight || 500);
 
       try {
         if (tab.mode === '2d') {
