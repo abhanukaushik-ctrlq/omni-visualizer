@@ -1,9 +1,10 @@
-# OmniMath OS — Interactive Equation Visualizer
+# Omni — Interactive Equation Visualizer
 
-A feature-rich, browser-based math visualizer for exploring equations in 2D, 3D, polar, parametric, and contour modes. Built as a static MVP (no build step) and ready for GitHub Pages.
+A sophisticated, browser-based math visualizer by **Omni** for exploring equations in 2D, 3D, polar, parametric, and contour modes. Built as a static MVP (no build step) and ready for GitHub Pages.
 
 ## Live MVP
-- Hosted via GitHub Pages (enable in repo settings or via `gh`): `https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/`
+- **Landing page:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/
+- **Visualizer app:** https://abhanukaushik-ctrlq.github.io/visualise_your_way_out/app.html
 
 ## Features
 - **Multiple visualization modes:** 2D (`y=f(x)`), 3D surface (`z=f(x,y)`), contour, polar (`r=f(theta)`), parametric (`x=f(t); y=g(t)`).
